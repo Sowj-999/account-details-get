@@ -1,0 +1,21 @@
+#%RAML 1.0
+title: account-details
+description: fetch account details
+/account-details:
+  get:
+    queryParameters:
+      accountID:
+        type: integer
+    responses:
+      200:
+        body:
+          application/json:
+            type: object
+            properties:
+              accountID:
+                type: integer
+                example: 2
+              name:
+                type: string
+                example: "Abdul Cook"  
+                

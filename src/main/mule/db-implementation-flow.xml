@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<mule xmlns:ee="http://www.mulesoft.org/schema/mule/ee/core" xmlns:db="http://www.mulesoft.org/schema/mule/db"
+	xmlns="http://www.mulesoft.org/schema/mule/core"
+	xmlns:doc="http://www.mulesoft.org/schema/mule/documentation" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd
+http://www.mulesoft.org/schema/mule/db http://www.mulesoft.org/schema/mule/db/current/mule-db.xsd
+http://www.mulesoft.org/schema/mule/ee/core http://www.mulesoft.org/schema/mule/ee/core/current/mule-ee.xsd">
+	<db:config name="Database_Config" doc:name="Database Config" doc:id="8aa17b51-6b32-43c3-99e8-074625bff5e6" >
+		<db:my-sql-connection host="${database.host}" port="${database.port}" user="${database.user}" password="${database.password}" database="${database.database}" />
+	</db:config>
+	<flow name="db-implementation-flow" doc:id="65a787e9-c25c-49a4-9371-2047de9b0f67" >
+		<logger level="INFO" doc:name="Logger" doc:id="345ee5c8-8d56-4dfd-8954-57484967cae9" message="db-implementation-flow started"/>
+		<db:select doc:id="3b644d72-dca8-47f6-a5f9-7ba1e1df3d49" config-ref="Database_Config">
+			<db:sql ><![CDATA[SELECT * FROM accounts]]></db:sql>
+		</db:select>
+		<ee:transform doc:name="Transform Message" doc:id="46271de1-1bc2-4af6-8040-5c9af0b91972" >
+			<ee:message >
+				<ee:set-payload ><![CDATA[%dw 2.0
+output application/json
+---
+{
+	accountID: payload[0].accountID, name: payload[0].name
+}]]></ee:set-payload>
+			</ee:message>
+		</ee:transform>
+		<logger level="INFO" doc:name="Logger" doc:id="219f4eac-0d71-433d-b166-a506f50abfc9" message="db-implementation-flow ended"/>
+	</flow>
+</mule>
